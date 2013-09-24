@@ -1,3 +1,7 @@
+9/23/2012
+
+smallfile now supports both python3 and python 2.6/2.7 with same code base, using forward compatibility of python 2.6.  This means it should continue to run on older Linux distros such as RHEL6 while now supporting most modern distros.
+
 8/24/2013
 
 If you are interested in participating more in development and support of this benchmark please contact Ben.  Here are some release notes about smallfile.
