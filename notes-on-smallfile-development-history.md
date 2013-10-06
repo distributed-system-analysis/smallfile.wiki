@@ -1,4 +1,8 @@
-9/23/2012
+10/6/2013
+
+smallfile runs about 7 times faster for the smallest file sizes because of optimizations to mk_file_nm().  This was done with the python profiling module.
+
+9/23/2013
 
 smallfile now supports both python3 and python 2.6/2.7 with same code base, using forward compatibility of python 2.6.  This means it should continue to run on older Linux distros such as RHEL6 while now supporting most modern distros.
 
