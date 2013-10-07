@@ -1,3 +1,6 @@
+10/7/2013
+Smallfile starts up quite fast compared to yesterday's release after cutting down max buffer size, eliminating buffer from object before returning to parent process, and optimizing directory tree construction & teardown.  After it gets a little more use I'm going to create a stable branch.
+
 10/6/2013
 
 smallfile runs about 7 times faster for the smallest file sizes because of optimizations to mk_file_nm().  This was done with the python profiling module.
@@ -10,10 +13,6 @@ smallfile now supports both python3 and python 2.6/2.7 with same code base, usin
 
 If you are interested in participating more in development and support of this benchmark please contact Ben.  Here are some release notes about smallfile.
 
-smallfile does not support python 3 yet, this is overdue and I'll try to get to it.
-
 Smallfile uses a shared filesystem directory to coordinate activities of test threads and return test results at present.  The smallfile v1.9 series had some problems with finding files in the shared directory, because of distributed filesystems not invalidating old cached directory contents.  At least for glusterfs these are resolved now by performing a readdir() call on it before trying to read files in it.  This makes it much easier to use, but could eventually limit scalability.
 
 Smallfile V2.0 is a completely refactored code base (some of refactoring is in smallfile v1.9.17 as well).  This was done to make the code easier to understand and to pave the way for possible changes in the future (one proposal from Matus Kocka: use MPI to coordinate multi-host tests).
-
--ben
