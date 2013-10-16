@@ -1,4 +1,9 @@
+10/16/2013
+
+I've speeded up smallfile to create files in tmpfs at 40000 files/sec and read them at 60000 files/sec.  This is about 5x faster than it used to be.  I did this by precomputing thread's subdirectory where each file will go and storing it in a list, so what used to be a loop with string formatting becomes an array reference.  Further improvement can probably be had by using "buffer protocol" to avoid copying to/from buffer when using only a slice of it.
+
 10/7/2013
+
 Smallfile starts up quite fast compared to yesterday's release after cutting down max buffer size, eliminating buffer from object before returning to parent process, and optimizing directory tree construction & teardown.  After it gets a little more use I'm going to create a stable branch.
 
 10/6/2013
