@@ -1,3 +1,7 @@
+1/2014
+
+I added support for use of pypy with smallfile.  Since smallfile launches a remote process, it needs to be configured to use pypy interpreter (similar to JIT compiler), the environment variable PYTHON_PROG should allow you to do this, when I used it on a cached read workload I got a factor of 3 speedup.
+
 10/16/2013
 
 I've speeded up smallfile to create files in tmpfs at 40000 files/sec and read them at 60000 files/sec.  This is about 5x faster than it used to be.  I did this by precomputing thread's subdirectory where each file will go and storing it in a list, so what used to be a loop with string formatting becomes an array reference.  Further improvement can probably be had by using "buffer protocol" to avoid copying to/from buffer when using only a slice of it.
