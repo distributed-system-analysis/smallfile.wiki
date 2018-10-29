@@ -1,3 +1,7 @@
+10/2018
+
+Support was added for YAML parameter input to ease integration with CI systems like Teuthology and Jenkins.  smallfile also switched over to the python argparse module for CLI parsing, to make it easier for others to add new features to it and understand how it works.
+
 1/2014
 
 I added support for use of pypy with smallfile.  Since smallfile launches a remote process, it needs to be configured to use pypy interpreter (similar to JIT compiler), the environment variable PYTHON_PROG should allow you to do this, when I used it on a cached read workload I got a factor of 3 speedup.
